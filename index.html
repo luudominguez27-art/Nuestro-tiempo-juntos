@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuestro tiempo juntos ❤️</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            max-width: 350px;
+        }
+        h1 {
+            color: #e63946;
+        }
+        .time {
+            margin-top: 15px;
+            font-size: 18px;
+        }
+        .heart {
+            font-size: 30px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>💑 Nuestro tiempo juntos</h1>
+    <p>Desde el <strong>10 de agosto de 2024</strong></p>
+    <div class="heart">❤️</div>
+    <div class="time" id="contador"></div>
+</div>
+
+<script>
+    const fechaInicio = new Date("2024-08-10T00:00:00");
+
+    function actualizarContador() {
+        const ahora = new Date();
+
+        let años = ahora.getFullYear() - fechaInicio.getFullYear();
+        let meses = ahora.getMonth() - fechaInicio.getMonth();
+        let dias = ahora.getDate() - fechaInicio.getDate();
+
+        if (dias < 0) {
+            meses--;
+            const ultimoMes = new Date(ahora.getFullYear(), ahora.getMonth(), 0).getDate();
+            dias += ultimoMes;
+        }
+
+        if (meses < 0) {
+            años--;
+            meses += 12;
+        }
+
+        const diferencia = ahora - fechaInicio;
+        const horas = Math.floor(diferencia / (1000 * 60 * 60)) % 24;
+        const minutos = Math.floor(diferencia / (1000 * 60)) % 60;
+        const segundos = Math.floor(diferencia / 1000) % 60;
+
+        document.getElementById("contador").innerHTML = `
+            <strong>${años}</strong> años<br>
+            <strong>${meses}</strong> meses<br>
+            <strong>${dias}</strong> días<br>
+            <strong>${horas}</strong> horas<br>
+            <strong>${minutos}</strong> minutos<br>
+            <strong>${segundos}</strong> segundos
+        `;
+    }
+
+    actualizarContador();
+    setInterval(actualizarContador, 1000);
+</script>
+
+</body>
+</html>
